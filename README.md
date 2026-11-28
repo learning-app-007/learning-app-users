@@ -7,7 +7,7 @@ Uses Python, FastAPI, Uvicorn, Docker
 
 ## Kubernetes deployment with Helm
 
-Coming soon.
+For setup instructions, deployment commands, and local testing with KIND, see [Helm notes](helm/HELM.md).
 
 
 ## Or simply run with Docker
@@ -64,4 +64,6 @@ uvicorn main:app --reload --port 8000
 
 The frontend communicates with the users microservice through a reverse proxy.
 
-During local development, Vite forwards requests from `/api/users` to `http://127.0.0.1:8000`.
+- Local development: Vite forwards requests from `/api/users` to `http://127.0.0.1:8000`.
+- Docker: Nginx forwards requests to `http://users:8000` through a shared Docker network.
+- Kubernetes: Nginx forwards requests to the `users` ClusterIP Service at `http://users:8000`.

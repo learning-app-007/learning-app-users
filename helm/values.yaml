@@ -1,0 +1,23 @@
+replicaCount: 1
+
+image:
+  repository: learning-app-users
+  tag: local
+  pullPolicy: IfNotPresent
+
+containerPort: 8000
+
+service:
+  type: ClusterIP
+  port: 8000
+
+health:
+  path: /health
+
+  liveness:
+    initialDelaySeconds: 5
+    periodSeconds: 10
+
+  readiness:
+    initialDelaySeconds: 2
+    periodSeconds: 5

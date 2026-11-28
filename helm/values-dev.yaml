@@ -1,0 +1,6 @@
+replicaCount: 1
+
+image:
+  repository: learning-app-users
+  tag: local
+  pullPolicy: IfNotPresent
