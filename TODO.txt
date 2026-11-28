@@ -1,12 +1,22 @@
 Users-service for learning app, TODO list:
 
 Next steps:
-- Define Pydantic for FastAPI user models
-- Implement and document basic user endpoints
+- Define Pydantic models for FastAPI users
+- Implement and document user endpoints
 - Add PostgreSQL and persistent user management
+- Extend automated API tests
 
 API requirements:
 - REST API communication with frontend and other services
 - OpenAPI documentation (schemas, examples, errors)
 - Own PostgreSQL database (database-per-service)
-- CI/CD, manual prod deployment
+
+Completed infrastructure:
+- Docker containerization
+- Helm charts for dev, staging and prod
+- Kubernetes deployment
+- Azure AKS deployment
+- Automated API testing and Helm validation
+- Automated Docker image build and publication
+- Automatic staging deployment
+- Manual production deployment
