@@ -4,13 +4,12 @@ from pydantic import BaseModel
 # ---------------------------------
 
 app = FastAPI(title="Learning App - User Service")
-"""
 ### Initial pipeline, v1:
+###     python -m venv .venv
 ###     .\.venv\Scripts\Activate.ps1
 ###     pip install -r requirements.txt
 ###     uvicorn main:app --reload --port 8000
 ###     Key stuff on: http://localhost:8000/docs
-"""
 
 class User(BaseModel):
     id: int
