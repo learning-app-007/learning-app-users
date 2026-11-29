@@ -1,9 +1,13 @@
 # Imports--------------------------
 from fastapi import FastAPI
-from pydantic import BaseModel
+from web.api import router
 # ---------------------------------
 
-app = FastAPI(title="Learning App - User Service")
+app = FastAPI(
+    title="Learning App - Users Service",
+    description="Microservice for user profiles and preferences."
+    )
+
 ### Initial pipeline, v1:
 ###     python -m venv .venv
 ###     .\.venv\Scripts\Activate.ps1
@@ -11,23 +15,4 @@ app = FastAPI(title="Learning App - User Service")
 ###     uvicorn main:app --reload --port 8000
 ###     Key stuff on: http://localhost:8000/docs
 
-class User(BaseModel):
-    id: int
-    name: str
-    interests: list[str]
-    learning_goals: list[str]
-
-
-@app.get("/health")
-def health():
-    return {"status": "ok"}
-
-
-@app.get("/api/users/me", response_model=User)
-def get_current_user():
-    return User(
-        id=1,
-        name="Test User",
-        interests=["Python", "Cloud Computing"],
-        learning_goals=["Beer"]
-    )
+app.include_router(router)

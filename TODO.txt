@@ -1,13 +1,11 @@
 Users-service for learning app, TODO list:
 
 Next steps:
-- Define Pydantic models for FastAPI users
 - Implement and document user endpoints
 - Add PostgreSQL and persistent user management
 - Extend automated API tests
 
 API requirements:
-- REST API communication with frontend and other services
 - OpenAPI documentation (schemas, examples, errors)
 - Own PostgreSQL database (database-per-service)
 
