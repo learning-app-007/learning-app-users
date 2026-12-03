@@ -1,6 +1,6 @@
 # Imports--------------------------
 from fastapi import FastAPI
-from web.api import router
+from web import router
 # ---------------------------------
 
 app = FastAPI(

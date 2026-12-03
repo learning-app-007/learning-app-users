@@ -5,4 +5,6 @@
 # Dependencies point inwards towards the application and domain layers.
 # The core must remain independent of FastAPI and HTTP-specific logic.
 #
-# Business logic and database access should not be implemented here.
+# Business logic and database access should NOT be implemented here.
+from .models import UserCreate, UserResponse, UserUpdate
+from .api import router
